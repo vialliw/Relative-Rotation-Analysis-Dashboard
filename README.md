@@ -32,6 +32,9 @@ This repository hosts a weekly series of narrative RRG analysis reports in
 the index table carries each week's summary inline, so you can scan the
 whole regime arc without opening a single report. Each report analyzes a
 ~95-ETF universe against **SPY** on a 14-week relative-rotation lookback.
+A companion [`report/portfolio.html`](report/portfolio.html) page tracks a
+weekly-rebalanced 130/30 portfolio driven by each week's `**Net call:**`,
+with equity curves vs SPY.
 
 ### Reading the reports online
 

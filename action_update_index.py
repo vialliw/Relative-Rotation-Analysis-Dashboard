@@ -92,6 +92,8 @@ def build_markdown(report_files: list[Path]) -> str:
         "Rows are sorted newest-first. The **As of** column is the report date parsed from each filename;",
         f"the **Weekly summary** column is pulled from [`report/{SUMMARY_NAME}`](report/{SUMMARY_NAME}).",
         "",
+        f"**Portfolio:** [`report/portfolio.html`]({PAGES_BASE}/report/portfolio.html) — a weekly-rebalanced 130/30 portfolio driven by each report's Net call, with equity curves vs SPY.",
+        "",
         f"Total files: {len(report_files)}",
         "",
         "| As of | File | Weekly summary | Type | Size | Modified |",
