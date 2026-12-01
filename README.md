@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#weekly-rrg-analysis-reports">Weekly Reports</a> •
+  <a href="#weekly-rra-analysis-reports">Weekly Reports</a> •
   <a href="#who-this-is-for">Who It's For</a> •
   <a href="#features">Features</a> •
   <a href="#quick-start">Quick Start</a> •
@@ -25,9 +25,9 @@
 
 ---
 
-## Weekly RRG Analysis Reports
+## Weekly RRA Analysis Reports
 
-This repository hosts a weekly series of narrative RRG analysis reports in
+This repository hosts a weekly series of narrative RRA analysis reports in
 [`report/`](report), auto-indexed in [`REPORT_INDEX.md`](REPORT_INDEX.md) —
 the index table carries each week's summary inline, so you can scan the
 whole regime arc without opening a single report. Each report analyzes a
@@ -71,7 +71,7 @@ data caveats — with an analyst `> Read:` narrative and a closing
 
 | Element | Meaning |
 |---------|---------|
-| `↗` `↘` `↙` `↖` | Trajectory heading on the RRG plane: ↗ toward LEADING, ↘ toward WEAKENING, ↙ toward LAGGING, ↖ toward IMPROVING (`FLAT` = no meaningful move) |
+| `↗` `↘` `↙` `↖` | Trajectory heading on the RRA plane: ↗ toward LEADING, ↘ toward WEAKENING, ↙ toward LAGGING, ↖ toward IMPROVING (`FLAT` = no meaningful move) |
 | `CONFIRMED` (crossings) | Quadrant boundary crossed by ≥ 1.0 pt on the crossed axis — the rotation is real |
 | `PROVISIONAL_CROSSING` | Boundary touched but not yet cleared (⚠ = whipsaw watch) |
 | `Persist` column | Weeks in current quadrant: `TEMPORARY` (1), `PENDING` (2), `CONFIRMED` (3+) |
@@ -87,7 +87,7 @@ published here. The end-to-end flow:
    into a local DuckDB store and aggregates them into a `weekly_close`
    table (served read-only via Apache Arrow Flight).
 
-2. **Generate the analysis JSON** — the RRG engine computes RS-Ratio /
+2. **Generate the analysis JSON** — the RRA engine computes RS-Ratio /
    RS-Momentum for every ticker vs the benchmark and emits a
    self-contained analysis-prompt JSON:
 
@@ -104,7 +104,7 @@ published here. The end-to-end flow:
    quadrant, angle_deg), `trajectory` (1-week velocity + direction), and
    `persistence` (lead/lag weeks over 3 months, consistency score) — plus
    the analyst prompt and interpretation rules. Dropping `--json-only`
-   also renders the animated Plotly RRG chart below.
+   also renders the animated Plotly RRA chart below.
 
 3. **Analyze → markdown report** — the `analyze_rrg` skill runs
    `analyze_rrg.py <prompt.json> --out <report>.md`, drafting a standard
@@ -140,6 +140,61 @@ published here. The end-to-end flow:
 
 ---
 
+## Signal-Efficacy Investigation: What RRA Can and Cannot Do
+
+**Short answer: in this construction, no tradable predictive edge was found.**
+A December 2026 audit asked the practical question behind the reports: can
+RRA metrics drive portfolio decisions, or are they descriptive only?
+
+The audit covered **99 ETFs from 2012→2026** — about **71k ticker-weeks** —
+and measured forward returns over **1, 4, and 13 weeks**. It tested every
+RRA metric family: all **16 directed quadrant transitions** including the
+golden cross (IMPROVING→LEADING), RS-Ratio / RS-Momentum 100-crosses,
+heading flips, quadrant residence, velocity direction-and-magnitude
+composites (the thrust hypothesis), persistence buckets, and
+overextension/fade variants. Inference used weekly cross-sectional
+baseline differentials with cluster-robust Newey-West statistics and
+multiple-testing control.
+
+### Headline results
+
+- **The golden cross had no edge.** IMPROVING→LEADING 4-week PnL was
+  **+0.47% vs +1.01%** for holding SPY over the same windows.
+- **Simply residing in LEADING did not beat SPY.** LEADING residence
+  1-week PnL was **+0.23% vs +0.31%** for SPY.
+- **Both portfolio implementations lost to SPY.** The published 130/30
+  rules book finished **−8.69% net vs −0.97% for SPY** on its 29-week
+  window; even the 11-year-fitted candidate made **+67% vs +333% for
+  SPY**. The [`portfolio.html`](report/portfolio.html) page is retained as
+  honest negative evidence rather than as a live trading endorsement.
+- **Fading stretched leaders did not work either.** No tested stretch
+  level flipped negative: even the `rs_ratio ≥110` bucket remained
+  **+0.67%/13w baseline-adjusted**. Extended strength tended to persist;
+  it did not reliably reverse.
+- **The thrust hypothesis failed.** High-velocity “thrust” entries
+  underperformed even lower-velocity drift entries; velocity did not turn
+  an otherwise late crossing into an early signal.
+
+The structural reason is inherent to the construction: RS-Ratio and
+RS-Momentum are smoothed relative-strength measures, so crossings are
+usually **confirmations of moves already made**, not advance notice of the
+next move. The one durable pattern in the data was plain relative-strength
+persistence — and that effect is already largely captured by holding the
+benchmark rather than timing crossings.
+
+**Honest recommendation:** use these RRA reports as a descriptive and
+annotative tool. They are good at explaining **what happened** and **where
+money rotated**; they should not be read as forecasts of what will happen.
+Do not trade the crossings. The WEAKENING 13-week mean-reversion candidate
+remains inconclusive and is a forward-observation item only — not an
+actionable edge.
+
+Full studies, including methods, tables, and inference details:
+
+- [Base RRA signal-efficacy study](https://github.com/vialliw/stock-ingestion/blob/main/docs/rra/rra_signal_efficacy.md)
+- [Velocity/thrust composite study](https://github.com/vialliw/stock-ingestion/blob/main/docs/rra/rra_signal_efficacy_composites.md)
+- [Overextension/fade study](https://github.com/vialliw/stock-ingestion/blob/main/docs/rra/rra_signal_efficacy_fade.md)
+
 ## Who This Is For
 
 **Group 1 — Investors and analysts tracking sector rotation.** If you
@@ -156,7 +211,7 @@ for your own ticker universe, data source, or asset class — this repo
 doubles as a worked example. The
 [workflow](#how-a-report-is-produced-the-workflow) and
 [methodology](#methodology) sections lay out the full chain: scheduled
-data ingestion, RRG computation into a self-contained analysis JSON,
+data ingestion, RRA computation into a self-contained analysis JSON,
 LLM-assisted narrative reports, and an automated roll-up and index —
 a template you can adapt end-to-end.
 
@@ -289,7 +344,7 @@ The dashboard will automatically open in your default browser.
 
 ## Methodology
 
-The RRG calculation implements a two-factor quantitative model:
+The RRA calculation implements a two-factor quantitative model:
 
 ### 1. RS-Ratio (X-Axis) - Relative Trend
 
@@ -407,7 +462,7 @@ colors = [
 
 ```
 relative-rotation-dashboard/
-├── report/                          # Weekly RRG analysis reports (*.md)
+├── report/                          # Weekly RRA analysis reports (*.md)
 │   ├── weekly_summary.md            # Roll-up: one row per week + regime arc
 │   └── *_YYYY-MM-DD_analysis_report.md
 ├── .github/workflows/
@@ -491,7 +546,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 **Areas We Need Help:**
 - Unit test coverage
-- Alternative RRG calculation methods
+- Alternative RRA calculation methods
 - Data source plugins (Alpha Vantage, IEX Cloud)
 - Performance optimization
 - Documentation improvements
@@ -506,9 +561,9 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 This software is free for personal and commercial use with attribution.
 
-### Trademark Notice
+### Naming and Trademark Note
 
-"RRG" and "Relative Rotation Graphs" are registered trademarks of [RRG Research](https://www.relativerotationgraphs.com/). This project is an independent implementation of relative rotation analysis concepts and is not affiliated with, endorsed by, or sponsored by RRG Research.
+This project implements relative-rotation analysis concepts independently under the name **RRA**. It does not use the RRG® trademark and is not affiliated with, endorsed by, or sponsored by RRG Research.
 
 ### Financial Disclaimer
 
@@ -526,12 +581,12 @@ This software is provided for educational and informational purposes only. It is
 - [Pandas](https://pandas.pydata.org/) - Data manipulation
 
 **Inspiration:**
-- Julius de Kempenaer - Original RRG® methodology
+- Julius de Kempenaer — originator of the relative-rotation concept
 - StockCharts.com - Educational sector rotation content
 - The open-source community
 
 **AI Development Partner:**
-This project was developed through iterative collaboration with ChatGPT, Gemini, Claude (Anthropic), and [Devin](https://devin.ai) (Cognition), showcasing the power of AI-augmented software engineering. Devin maintains the weekly RRG report series in [`report/`](report), the report index automation, and this README's workflow documentation.
+This project was developed through iterative collaboration with ChatGPT, Gemini, Claude (Anthropic), and [Devin](https://devin.ai) (Cognition), showcasing the power of AI-augmented software engineering. Devin maintains the weekly RRA report series in [`report/`](report), the report index automation, and this README's workflow documentation.
 
 ---
 
