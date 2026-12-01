@@ -164,15 +164,18 @@ multiple-testing control.
   1-week PnL was **+0.23% vs +0.31%** for SPY.
 - **Both portfolio implementations lost to SPY.** The published 130/30
   rules book finished **−8.69% net vs −0.97% for SPY** on its 29-week
-  window; even the 11-year-fitted candidate made **+67% vs +333% for
-  SPY**. The [`portfolio.html`](report/portfolio.html) page is retained as
-  honest negative evidence rather than as a live trading endorsement.
+  window; even the long-window fitted candidate made **+67% vs +333% for
+  SPY**. The [130/30 backtest](https://github.com/vialliw/stock-ingestion/blob/main/docs/rra/portfolio.md)
+  and [long-window candidate](https://github.com/vialliw/stock-ingestion/blob/main/docs/rra/portfolio_longwindow.md)
+  are retained as honest negative evidence rather than as live trading
+  endorsements.
 - **Fading stretched leaders did not work either.** No tested stretch
   level flipped negative: even the `rs_ratio ≥110` bucket remained
   **+0.67%/13w baseline-adjusted**. Extended strength tended to persist;
   it did not reliably reverse.
-- **The thrust hypothesis failed.** High-velocity “thrust” entries
-  underperformed even lower-velocity drift entries; velocity did not turn
+- **The thrust hypothesis failed.** At 4w/13w, high-velocity “thrust”
+  entries generally underperformed lower-velocity drift entries (the 1w
+  direct contrast was small, positive, and noisy); velocity did not turn
   an otherwise late crossing into an early signal.
 
 The structural reason is inherent to the construction: RS-Ratio and
@@ -185,7 +188,7 @@ benchmark rather than timing crossings.
 **Honest recommendation:** use these RRA reports as a descriptive and
 annotative tool. They are good at explaining **what happened** and **where
 money rotated**; they should not be read as forecasts of what will happen.
-Do not trade the crossings. The WEAKENING 13-week mean-reversion candidate
+Do not trade the crossings. The WEAKENING 13-week positive-persistence candidate
 remains inconclusive and is a forward-observation item only — not an
 actionable edge.
 
