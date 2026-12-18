@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RRA Analysis Report — 2026-12-11</title>
+<style>
+  body { font-family:'Segoe UI',Calibri,sans-serif; max-width:1180px; margin:32px auto; padding:0 24px; color:#1a1a1a; line-height:1.55; font-size:15px; }
+  h1 { font-size:26px; border-bottom:3px solid #2c5f8a; padding-bottom:8px; }
+  h2 { font-size:20px; color:#2c5f8a; margin-top:36px; border-bottom:1px solid #cdd7e0; padding-bottom:4px; }
+  h3 { font-size:16px; color:#444; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:12.5px; }
+  th,td { border:1px solid #d0d7de; padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0f4f8; }
+  tr:nth-child(even) td { background:#fafbfc; }
+  tr.x-lead td { background:#d4edda; }
+  tr.x-lag td { background:#f8d7da; }
+  table.grid td.q-lead { background:#d4edda; }
+  table.grid td.q-lag  { background:#f8d7da; }
+  table.sortable th { cursor:pointer; user-select:none; }
+  table.sortable th:hover { background:#dce6ef; }
+  table.sortable th.sorted-asc::after  { content:" ▲"; font-size:10px; color:#2c5f8a; }
+  table.sortable th.sorted-desc::after { content:" ▼"; font-size:10px; color:#2c5f8a; }
+  code { background:#eef2f6; padding:1px 5px; border-radius:3px; font-size:12.5px; }
+  blockquote { border-left:4px solid #2c5f8a; background:#f4f8fb; margin:14px 0; padding:8px 16px; color:#333; }
+  blockquote p { margin:4px 0; }
+</style></head><body>
+<h1>RRA Analysis Report — 2026-12-11</h1>
+<ul>
+<li><strong>Data as-of:</strong> 2026-12-11</li>
+<li><strong>Benchmark:</strong> SPY | <strong>Lookback:</strong> 12 weeks | <strong>Universe:</strong> 99 tickers</li>
+<li><strong>Source:</strong> <code>Relative_Rotation_Dashboard_ETFs_2026-12-11_analysis_prompt.json</code></li>
+<li><strong>Query:</strong> Analyze the RRA data to identify consistent leaders, high-velocity improvers, decaying momentum, and actionable portfolio tilts.</li>
+<li><strong>Quadrant rules:</strong> lead: Strong RS and momentum - overweight; improving: Building momentum - tactical entry watch; weakening: Fading momentum - reduce exposure; lagging: Weak RS and momentum - avoid</li>
+</ul>
+<h2>1. Quadrant Census</h2>
+<p><strong>LEADING: 30</strong> | <strong>IMPROVING: 9</strong> | <strong>WEAKENING: 14</strong> | <strong>LAGGING: 46</strong></p>
+<table class="grid">
+<thead>
+<tr>
+  <th>RS-Momentum ↓ / RS-Ratio →</th>
+  <th><strong>&lt; 100</strong></th>
+  <th><strong>≥ 100</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>≥ 100</strong></td>
+  <td><strong>IMPROVING (9)</strong><br>• Energy/commodity: <code>BCD</code>↙ <code>DBC</code>↙<br>• Metals/hard-asset: <code>SMOG</code>↘<br>• Clean energy: <code>ICLN</code>↗ <code>QCLN</code>↗ <code>TAN</code>↗<br>• EM/Intl: <code>EWZ</code>↙ <code>FXI</code>↙ <code>VNM</code>↙</td>
+  <td class="q-lead"><strong>LEADING (30)</strong><br>• Energy/commodity: <code>COMT</code>↙ <code>SOYB</code>↙ <code>UNG</code>↖ <code>USO</code>↙ <code>VDE</code>↙ <code>XLE</code>↙<br>• Healthcare: <code>IHI</code>↘ <code>VHT</code>↙ <code>XLV</code>↙<br>• Defensive/rate-sensitive: <code>HYG</code>↙ <code>ITB</code>↘ <code>JNK</code>↙ <code>SGOV</code>↙ <code>TLT</code>↙ <code>XLP</code>↙ <code>XLU</code>↖<br>• Value/dividend/consumer: <code>VOE</code>↙ <code>VTV</code>↙ <code>XLB</code>↘ <code>XLY</code>↗ <code>XRT</code>↙<br>• Financials/REITs: <code>IYR</code>↗ <code>SCHH</code>↗<br>• Growth/mega-cap tech: <code>HERO</code>↘ <code>XLC</code>↘<br>• EM/Intl: <code>INDA</code>↙<br>• Transports/infra/industrials: <code>IFRA</code>↗<br>• Other: <code>KBWP</code>↙ <code>SCHD</code>↙ <code>VIG</code>↖</td>
+</tr>
+<tr>
+  <td><strong>&lt; 100</strong></td>
+  <td class="q-lag"><strong>LAGGING (46)</strong><br>• Energy/commodity: <code>CORN</code>↙ <code>FCG</code>↙ <code>FTGC</code>↙ <code>IEO</code>↙ <code>NANR</code>↙ <code>WEAT</code>↙ <code>XES</code>↙ <code>XOP</code>↙<br>• Metals/hard-asset: <code>BATT</code>↘ <code>COPX</code>↙ <code>CPER</code>↙ <code>DBB</code>↙ <code>GDX</code>↘ <code>GLD</code>↘ <code>LIT</code>↘ <code>PALL</code>↙ <code>PLTM</code>↙ <code>REMX</code>↘ <code>SLV</code>↘ <code>SLX</code>↙ <code>XME</code>↘<br>• Financials/REITs: <code>IAI</code>↙ <code>IYF</code>↙ <code>KRE</code>↙<br>• Growth/mega-cap tech: <code>ARKK</code>↙ <code>AWAY</code>↘ <code>CLOU</code>↗ <code>IWF</code>↗ <code>IWM</code>↗ <code>QQQ</code>↗ <code>SMH</code>↗ <code>VBK</code>↗ <code>VOT</code>↗ <code>XLK</code>↗<br>• Clean energy: <code>PBW</code>↗<br>• EM/Intl: <code>EEM</code>↘ <code>EFA</code>↙ <code>EWA</code>↙ <code>EWC</code>↘ <code>EWJ</code>↗ <code>EWY</code>↘ <code>VGK</code>↙ <code>VXUS</code>↙<br>• Transports/infra/industrials: <code>GRID</code>↗ <code>XAR</code>↗<br>• Other: <code>AMLP</code>↙</td>
+  <td><strong>WEAKENING (14)</strong><br>• Energy/commodity: <code>CANE</code>↙<br>• Healthcare: <code>IBB</code>↙ <code>XBI</code>↘ <code>XPH</code>↘<br>• Value/dividend/consumer: <code>IWD</code>↙ <code>VBR</code>↙<br>• Financials/REITs: <code>XLF</code>↙<br>• Growth/mega-cap tech: <code>CIBR</code>↗ <code>DIA</code>↙ <code>XSW</code>↘<br>• Transports/infra/industrials: <code>IYT</code>↗ <code>JETS</code>↗ <code>XLI</code>↗ <code>XTN</code>↗</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Weekly read: Break-at-the-top week — the energy regime broke where last week's break started: FTGC diagonal <strong>LEADING-&gt;LAGGING</strong> on Δratio -10.72, CANE confirmed <strong>LEADING-&gt;WEAKENING</strong>, IEO/DBC provisional breaks, and last week's second-tier names (XOP/FCG) transited <strong>IMPROVING</strong> straight to <strong>LAGGING</strong> — <strong>LAGGING</strong> swells 40→46, highest since mid-October.
+The defensive regime stalled without breaking — TLT/XLP/HYG/JNK/SGOV/ITB flipped ↗→↙ in one week while holding <strong>LEADING</strong>, and IWD's widening re-cross failed back to <strong>WEAKENING</strong>; only XLU ↖ and the REIT/value ↗ names (IYR/SCHH/XLY/IFRA) still rotate up-right.
+The counter-signal is real for the first time: the deep-lag growth complex flipped ↗ en masse (QQQ/SMH/XLK/IWF/IWM/VBK/VOT/CLOU) and the clean-energy trio accelerated — capital is probing the funded cohort while the old regime liquidates.</p>
+</blockquote>
+<h2>2. Leadership Regime</h2>
+<p>Consistent leaders (consistency ≥ 75%), ranked by consistency then velocity:</p>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Quadrant</th>
+  <th>RS-Ratio</th>
+  <th>RS-Mom</th>
+  <th>Vel 1w</th>
+  <th>Dir</th>
+  <th>Heading</th>
+  <th>Persist</th>
+  <th>Lead wks</th>
+  <th>Lag wks</th>
+  <th>Consist %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>COMT</td>
+  <td>LEADING</td>
+  <td>101.17</td>
+  <td>112.27</td>
+  <td>8.8</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>VDE</td>
+  <td>LEADING</td>
+  <td>101.28</td>
+  <td>101.51</td>
+  <td>5.9</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>XLE</td>
+  <td>LEADING</td>
+  <td>103.09</td>
+  <td>102.74</td>
+  <td>5.8</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>SOYB</td>
+  <td>LEADING</td>
+  <td>103.89</td>
+  <td>105.42</td>
+  <td>5.3</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>HERO</td>
+  <td>LEADING</td>
+  <td>112.75</td>
+  <td>108.08</td>
+  <td>3.5</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>XLV</td>
+  <td>LEADING</td>
+  <td>113.37</td>
+  <td>102.00</td>
+  <td>3.2</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>VHT</td>
+  <td>LEADING</td>
+  <td>112.14</td>
+  <td>100.07</td>
+  <td>2.7</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>USO</td>
+  <td>LEADING</td>
+  <td>106.27</td>
+  <td>127.32</td>
+  <td>12.7</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>11</td>
+  <td>0</td>
+  <td>91.7</td>
+</tr>
+<tr>
+  <td>SCHD</td>
+  <td>LEADING</td>
+  <td>107.82</td>
+  <td>103.81</td>
+  <td>2.1</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>10</td>
+  <td>0</td>
+  <td>83.3</td>
+</tr>
+<tr>
+  <td>IHI</td>
+  <td>LEADING</td>
+  <td>109.97</td>
+  <td>101.80</td>
+  <td>2.7</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>9</td>
+  <td>0</td>
+  <td>75.0</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Read: Ten names ≥75% again but the roster churned — CANE and IEO broke out (<strong>WEAKENING</strong> / diagonal <strong>LAGGING</strong>), DBC slipped to provisional <strong>IMPROVING</strong>, and SCHD/IHI filled the seats — and for a second straight week not one consistent leader heads ↗. USO +12.7 accelerating is the fastest name on the board and it's accelerating ↙ at mom 127.3 — the streak is liquidating, not consolidating; COMT/VDE/XLE/SOYB all accelerating ↙ behind it. XLV/VHT hold 12/12 streaks while heading ↙ — the same stale-occupant posture IBB and CANE carried into their breaks.</p>
+</blockquote>
+<h2>3. Improving Trends</h2>
+<p>Top 10 <strong>IMPROVING</strong> tickers by 1-week velocity:</p>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Quadrant</th>
+  <th>RS-Ratio</th>
+  <th>RS-Mom</th>
+  <th>Vel 1w</th>
+  <th>Dir</th>
+  <th>Heading</th>
+  <th>Persist</th>
+  <th>Lead wks</th>
+  <th>Lag wks</th>
+  <th>Consist %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>VNM</td>
+  <td>IMPROVING</td>
+  <td>94.06</td>
+  <td>109.49</td>
+  <td>7.7</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>PENDING</td>
+  <td>3</td>
+  <td>3</td>
+  <td>25.0</td>
+</tr>
+<tr>
+  <td>DBC</td>
+  <td>IMPROVING</td>
+  <td>99.71</td>
+  <td>107.39</td>
+  <td>7.5</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>11</td>
+  <td>0</td>
+  <td>91.7</td>
+</tr>
+<tr>
+  <td>QCLN</td>
+  <td>IMPROVING</td>
+  <td>88.53</td>
+  <td>107.86</td>
+  <td>6.6</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>9</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>TAN</td>
+  <td>IMPROVING</td>
+  <td>81.58</td>
+  <td>107.21</td>
+  <td>6.1</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>9</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>BCD</td>
+  <td>IMPROVING</td>
+  <td>96.75</td>
+  <td>102.73</td>
+  <td>5.9</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>PENDING</td>
+  <td>10</td>
+  <td>0</td>
+  <td>83.3</td>
+</tr>
+<tr>
+  <td>EWZ</td>
+  <td>IMPROVING</td>
+  <td>92.81</td>
+  <td>103.17</td>
+  <td>5.1</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>6</td>
+  <td>0</td>
+  <td>50.0</td>
+</tr>
+<tr>
+  <td>FXI</td>
+  <td>IMPROVING</td>
+  <td>93.76</td>
+  <td>100.23</td>
+  <td>3.8</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>2</td>
+  <td>0</td>
+  <td>16.7</td>
+</tr>
+<tr>
+  <td>ICLN</td>
+  <td>IMPROVING</td>
+  <td>89.23</td>
+  <td>112.87</td>
+  <td>3.1</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>7</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>SMOG</td>
+  <td>IMPROVING</td>
+  <td>94.16</td>
+  <td>106.40</td>
+  <td>2.0</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>5</td>
+  <td>0.0</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Read: The bench thinned again (14→9) and inverted for a second week — the top improvers are broken former leaders accelerating ↙ (VNM +7.7, DBC +7.5, BCD +5.9, EWZ +5.1, FXI +3.8): transit traffic toward <strong>LAGGING</strong>, not fresh money. The honest cluster is unchanged and strengthening — QCLN +6.6/TAN +6.1/ICLN +3.1 all ↗, velocities roughly doubling week-over-week (QCLN 3.1→6.6, TAN 2.0→6.1) — now the fastest genuinely up-right group on the board, though still a probe at ratios 81-89. SMOG ↘ decelerating is the metals leftover. No successor regime at scale — but for the first time the probe is out-accelerating the wreckage.</p>
+</blockquote>
+<h2>4. Weakening Momentum</h2>
+<p><strong>WEAKENING</strong> quadrant:</p>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Quadrant</th>
+  <th>RS-Ratio</th>
+  <th>RS-Mom</th>
+  <th>Vel 1w</th>
+  <th>Dir</th>
+  <th>Heading</th>
+  <th>Persist</th>
+  <th>Lead wks</th>
+  <th>Lag wks</th>
+  <th>Consist %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CIBR</td>
+  <td>WEAKENING</td>
+  <td>116.47</td>
+  <td>93.77</td>
+  <td>11.0</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>0</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>JETS</td>
+  <td>WEAKENING</td>
+  <td>105.23</td>
+  <td>93.30</td>
+  <td>7.9</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>PENDING</td>
+  <td>0</td>
+  <td>9</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>CANE</td>
+  <td>WEAKENING</td>
+  <td>103.42</td>
+  <td>98.07</td>
+  <td>6.2</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>11</td>
+  <td>0</td>
+  <td>91.7</td>
+</tr>
+<tr>
+  <td>IBB</td>
+  <td>WEAKENING</td>
+  <td>111.78</td>
+  <td>94.50</td>
+  <td>4.0</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>PENDING</td>
+  <td>10</td>
+  <td>0</td>
+  <td>83.3</td>
+</tr>
+<tr>
+  <td>XTN</td>
+  <td>WEAKENING</td>
+  <td>101.31</td>
+  <td>99.14</td>
+  <td>3.8</td>
+  <td>DECELERATING</td>
+  <td>↗</td>
+  <td>TEMPORARY</td>
+  <td>0</td>
+  <td>11</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>XLI</td>
+  <td>WEAKENING</td>
+  <td>100.10</td>
+  <td>96.63</td>
+  <td>3.5</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>TEMPORARY</td>
+  <td>0</td>
+  <td>10</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>XBI</td>
+  <td>WEAKENING</td>
+  <td>103.68</td>
+  <td>86.69</td>
+  <td>2.3</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>PENDING</td>
+  <td>2</td>
+  <td>4</td>
+  <td>16.7</td>
+</tr>
+<tr>
+  <td>XLF</td>
+  <td>WEAKENING</td>
+  <td>103.21</td>
+  <td>96.37</td>
+  <td>1.8</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>1</td>
+  <td>4</td>
+  <td>8.3</td>
+</tr>
+<tr>
+  <td>XSW</td>
+  <td>WEAKENING</td>
+  <td>106.04</td>
+  <td>88.58</td>
+  <td>1.7</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>8</td>
+  <td>0</td>
+  <td>66.7</td>
+</tr>
+<tr>
+  <td>XPH</td>
+  <td>WEAKENING</td>
+  <td>101.21</td>
+  <td>83.90</td>
+  <td>1.5</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>TEMPORARY</td>
+  <td>2</td>
+  <td>9</td>
+  <td>16.7</td>
+</tr>
+<tr>
+  <td>IYT</td>
+  <td>WEAKENING</td>
+  <td>101.97</td>
+  <td>98.28</td>
+  <td>1.1</td>
+  <td>DECELERATING</td>
+  <td>↗</td>
+  <td>PENDING</td>
+  <td>0</td>
+  <td>10</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>IWD</td>
+  <td>WEAKENING</td>
+  <td>105.46</td>
+  <td>99.96</td>
+  <td>0.9</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>2</td>
+  <td>2</td>
+  <td>16.7</td>
+</tr>
+<tr>
+  <td>DIA</td>
+  <td>WEAKENING</td>
+  <td>100.25</td>
+  <td>97.40</td>
+  <td>0.3</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>7</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>VBR</td>
+  <td>WEAKENING</td>
+  <td>103.71</td>
+  <td>99.71</td>
+  <td>0.3</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>0</td>
+  <td>7</td>
+  <td>0.0</td>
+</tr>
+</tbody>
+</table>
+<p>Decelerating <strong>LEADING</strong> tickers (distribution watch), top 10 by velocity:</p>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Quadrant</th>
+  <th>RS-Ratio</th>
+  <th>RS-Mom</th>
+  <th>Vel 1w</th>
+  <th>Dir</th>
+  <th>Heading</th>
+  <th>Persist</th>
+  <th>Lead wks</th>
+  <th>Lag wks</th>
+  <th>Consist %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>HERO</td>
+  <td>LEADING</td>
+  <td>112.75</td>
+  <td>108.08</td>
+  <td>3.5</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>12</td>
+  <td>0</td>
+  <td>100.0</td>
+</tr>
+<tr>
+  <td>IHI</td>
+  <td>LEADING</td>
+  <td>109.97</td>
+  <td>101.80</td>
+  <td>2.7</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>9</td>
+  <td>0</td>
+  <td>75.0</td>
+</tr>
+<tr>
+  <td>KBWP</td>
+  <td>LEADING</td>
+  <td>112.79</td>
+  <td>104.80</td>
+  <td>2.6</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>4</td>
+  <td>1</td>
+  <td>33.3</td>
+</tr>
+<tr>
+  <td>IFRA</td>
+  <td>LEADING</td>
+  <td>103.29</td>
+  <td>107.31</td>
+  <td>2.1</td>
+  <td>DECELERATING</td>
+  <td>↗</td>
+  <td>PENDING</td>
+  <td>2</td>
+  <td>9</td>
+  <td>16.7</td>
+</tr>
+<tr>
+  <td>TLT</td>
+  <td>LEADING</td>
+  <td>105.56</td>
+  <td>112.49</td>
+  <td>1.8</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>4</td>
+  <td>1</td>
+  <td>33.3</td>
+</tr>
+<tr>
+  <td>SGOV</td>
+  <td>LEADING</td>
+  <td>106.92</td>
+  <td>111.00</td>
+  <td>1.4</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>5</td>
+  <td>0</td>
+  <td>41.7</td>
+</tr>
+<tr>
+  <td>UNG</td>
+  <td>LEADING</td>
+  <td>107.16</td>
+  <td>124.10</td>
+  <td>1.3</td>
+  <td>DECELERATING</td>
+  <td>↖</td>
+  <td>CONFIRMED</td>
+  <td>4</td>
+  <td>0</td>
+  <td>33.3</td>
+</tr>
+<tr>
+  <td>ITB</td>
+  <td>LEADING</td>
+  <td>106.43</td>
+  <td>101.27</td>
+  <td>1.1</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>CONFIRMED</td>
+  <td>4</td>
+  <td>5</td>
+  <td>33.3</td>
+</tr>
+<tr>
+  <td>XLY</td>
+  <td>LEADING</td>
+  <td>108.15</td>
+  <td>112.25</td>
+  <td>1.1</td>
+  <td>DECELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>6</td>
+  <td>4</td>
+  <td>50.0</td>
+</tr>
+<tr>
+  <td>INDA</td>
+  <td>LEADING</td>
+  <td>113.23</td>
+  <td>115.37</td>
+  <td>1.0</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>5</td>
+  <td>2</td>
+  <td>41.7</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Read: Headliner is another top-decile regime break: CANE — 91.7% consistency, 11 lead weeks — confirmed <strong>LEADING-&gt;WEAKENING</strong> on Δmom -5.88, the second straight week a streak leader cracked (IBB last week). IWD's provisional re-cross into <strong>LEADING</strong> failed — it flipped straight back to provisional <strong>WEAKENING</strong> at 0.04 past the line, so the &quot;bloc is widening&quot; thesis is dead for now. Healthcare's unwind deepens to three names (IBB/XBI/XPH); the transports/industrial cluster (XTN/XLI/IYT/JETS) heading ↗ are <strong>LAGGING-&gt;WEAKENING</strong> squeezes — exits, not entries. The decel board's tell is new: TLT +1.8 ↙ and SGOV +1.4 ↙ appear for the first time — the defensive core is decelerating while still <strong>LEADING</strong>; trim-into-strength guidance now applies to the core itself, not just the ↗ consolidators (IFRA/XLY).</p>
+</blockquote>
+<h2>5. Quadrant Crossings</h2>
+<p>15 crossings this week: <strong>9 confirmed / 6 provisional</strong> (geometric deadband 1.0 pt past the crossed boundary). By type: 6x <strong>IMPROVING-&gt;LAGGING</strong>, 3x <strong>LAGGING-&gt;WEAKENING</strong>, 2x <strong>LEADING-&gt;LAGGING</strong>, 2x <strong>LEADING-&gt;WEAKENING</strong>, 1x <strong>LEADING-&gt;IMPROVING</strong>, 1x <strong>WEAKENING-&gt;LAGGING</strong>. 2 diagonal/discontinuous transitions.</p>
+<h3>Counter-clockwise — abrupt reversals</h3>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Crossing</th>
+  <th>Signal</th>
+  <th>Status</th>
+  <th>Heading</th>
+  <th>ΔRatio</th>
+  <th>ΔMom</th>
+  <th>Landed</th>
+  <th>Past</th>
+  <th>Persist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>DBC</code></td>
+  <td>LEADING-&gt;IMPROVING</td>
+  <td>potential regime break / RS breakdown warning</td>
+  <td>PROVISIONAL_CROSSING</td>
+  <td>↙</td>
+  <td>-3.87</td>
+  <td>-6.41</td>
+  <td>ratio 99.71</td>
+  <td>0.29 ⚠</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>XOP</code></td>
+  <td>IMPROVING-&gt;LAGGING</td>
+  <td>failed recovery / bearish continuation</td>
+  <td>CONFIRMED</td>
+  <td>↙</td>
+  <td>-4.93</td>
+  <td>-7.27</td>
+  <td>mom 95.55</td>
+  <td>4.45</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>CORN</code></td>
+  <td>IMPROVING-&gt;LAGGING</td>
+  <td>failed recovery / bearish continuation</td>
+  <td>CONFIRMED</td>
+  <td>↙</td>
+  <td>-4.11</td>
+  <td>-7.51</td>
+  <td>mom 97.72</td>
+  <td>2.28</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>GLD</code></td>
+  <td>IMPROVING-&gt;LAGGING</td>
+  <td>failed recovery / bearish continuation</td>
+  <td>CONFIRMED</td>
+  <td>↘</td>
+  <td>+0.33</td>
+  <td>-6.30</td>
+  <td>mom 93.86</td>
+  <td>6.14</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>DBB</code></td>
+  <td>IMPROVING-&gt;LAGGING</td>
+  <td>failed recovery / bearish continuation</td>
+  <td>CONFIRMED</td>
+  <td>↙</td>
+  <td>-1.80</td>
+  <td>-2.17</td>
+  <td>mom 98.71</td>
+  <td>1.29</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>EWA</code></td>
+  <td>IMPROVING-&gt;LAGGING</td>
+  <td>failed recovery / bearish continuation</td>
+  <td>CONFIRMED</td>
+  <td>↙</td>
+  <td>-0.85</td>
+  <td>-2.12</td>
+  <td>mom 98.48</td>
+  <td>1.52</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>FCG</code></td>
+  <td>IMPROVING-&gt;LAGGING</td>
+  <td>failed recovery / bearish continuation</td>
+  <td>PROVISIONAL_CROSSING</td>
+  <td>↙</td>
+  <td>-4.51</td>
+  <td>-6.27</td>
+  <td>mom 99.81</td>
+  <td>0.19 ⚠</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr>
+  <td><code>XTN</code></td>
+  <td>LAGGING-&gt;WEAKENING</td>
+  <td>possible squeeze / counter-trend rally — not a buy signal</td>
+  <td>CONFIRMED</td>
+  <td>↗</td>
+  <td>+1.89</td>
+  <td>+3.26</td>
+  <td>ratio 101.31</td>
+  <td>1.31</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr>
+  <td><code>XPH</code></td>
+  <td>LAGGING-&gt;WEAKENING</td>
+  <td>possible squeeze / counter-trend rally — not a buy signal</td>
+  <td>CONFIRMED</td>
+  <td>↘</td>
+  <td>+1.34</td>
+  <td>-0.63</td>
+  <td>ratio 101.21</td>
+  <td>1.21</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr>
+  <td><code>XLI</code></td>
+  <td>LAGGING-&gt;WEAKENING</td>
+  <td>possible squeeze / counter-trend rally — not a buy signal</td>
+  <td>PROVISIONAL_CROSSING</td>
+  <td>↗</td>
+  <td>+2.51</td>
+  <td>+2.37</td>
+  <td>ratio 100.10</td>
+  <td>0.10 ⚠</td>
+  <td>TEMPORARY</td>
+</tr>
+</tbody>
+</table>
+<h3>Clockwise — normal rotation</h3>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Crossing</th>
+  <th>Signal</th>
+  <th>Status</th>
+  <th>Heading</th>
+  <th>ΔRatio</th>
+  <th>ΔMom</th>
+  <th>Landed</th>
+  <th>Past</th>
+  <th>Persist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>CANE</code></td>
+  <td>LEADING-&gt;WEAKENING</td>
+  <td>potential distribution / early reversal — watch</td>
+  <td>CONFIRMED</td>
+  <td>↙</td>
+  <td>-1.81</td>
+  <td>-5.88</td>
+  <td>mom 98.07</td>
+  <td>1.93</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr>
+  <td><code>IWD</code></td>
+  <td>LEADING-&gt;WEAKENING</td>
+  <td>potential distribution / early reversal — watch</td>
+  <td>PROVISIONAL_CROSSING</td>
+  <td>↙</td>
+  <td>-0.77</td>
+  <td>-0.51</td>
+  <td>mom 99.96</td>
+  <td>0.04 ⚠</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>IYF</code></td>
+  <td>WEAKENING-&gt;LAGGING</td>
+  <td>potential bearish continuation — confirm persistence</td>
+  <td>PROVISIONAL_CROSSING</td>
+  <td>↙</td>
+  <td>-1.55</td>
+  <td>-1.57</td>
+  <td>ratio 99.93</td>
+  <td>0.07 ⚠</td>
+  <td>TEMPORARY</td>
+</tr>
+</tbody>
+</table>
+<h3>Diagonal — discontinuous</h3>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Crossing</th>
+  <th>Signal</th>
+  <th>Status</th>
+  <th>Heading</th>
+  <th>ΔRatio</th>
+  <th>ΔMom</th>
+  <th>Landed</th>
+  <th>Past</th>
+  <th>Persist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="x-lag">
+  <td><code>FTGC</code></td>
+  <td>LEADING-&gt;LAGGING</td>
+  <td>discontinuous regime change — investigate</td>
+  <td>CONFIRMED</td>
+  <td>↙</td>
+  <td>-10.72</td>
+  <td>-7.52</td>
+  <td>ratio 89.29, mom 98.43, 10.71/</td>
+  <td>1.57</td>
+  <td>TEMPORARY</td>
+</tr>
+<tr class="x-lag">
+  <td><code>IEO</code></td>
+  <td>LEADING-&gt;LAGGING</td>
+  <td>discontinuous regime change — investigate</td>
+  <td>PROVISIONAL_CROSSING</td>
+  <td>↙</td>
+  <td>-4.76</td>
+  <td>-7.33</td>
+  <td>ratio 99.09, mom 95.82, only 0.91/</td>
+  <td>4.18 ⚠</td>
+  <td>TEMPORARY</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Read: Two flows and a resolution. (1) The energy break went top-down — FTGC's confirmed diagonal <strong>LEADING-&gt;LAGGING</strong> (Δratio -10.72) is the week's signature move, IEO's diagonal is provisional at 0.91 past, CANE confirmed <strong>LEADING-&gt;WEAKENING</strong>, DBC provisional <strong>LEADING-&gt;IMPROVING</strong> — and last week's second-tier breaks resolved bearishly: XOP confirmed and FCG provisional straight through <strong>IMPROVING</strong> into <strong>LAGGING</strong>. (2) GLD's confirmed <strong>IMPROVING-&gt;LAGGING</strong> completes the metals liquidation — the last metal above the ratio boundary is gone. The only inbound flow is squeeze traffic — XTN/XPH confirmed and XLI provisional <strong>LAGGING-&gt;WEAKENING</strong>, sells into strength. Last week's provisionals resolved: BCD held <strong>IMPROVING</strong> (now <strong>PENDING</strong>), JETS held <strong>WEAKENING</strong>, IWD whipsawed back to <strong>WEAKENING</strong>. This week's six provisionals — DBC/FCG/IEO/XLI/IWD/IYF — get their verdict on next week's print.</p>
+</blockquote>
+<h2>6. Velocity Analysis</h2>
+<p>Fastest movers (top 10 by |velocity_1w|):</p>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>Quadrant</th>
+  <th>Vel 1w</th>
+  <th>Dir</th>
+  <th>Heading</th>
+  <th>Persist</th>
+  <th>RS-Mom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FTGC</td>
+  <td>LAGGING</td>
+  <td>13.1</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>98.43</td>
+</tr>
+<tr>
+  <td>USO</td>
+  <td>LEADING</td>
+  <td>12.7</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>127.32</td>
+</tr>
+<tr>
+  <td>GDX</td>
+  <td>LAGGING</td>
+  <td>12.7</td>
+  <td>DECELERATING</td>
+  <td>↘</td>
+  <td>PENDING</td>
+  <td>80.88</td>
+</tr>
+<tr>
+  <td>CIBR</td>
+  <td>WEAKENING</td>
+  <td>11.0</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>93.77</td>
+</tr>
+<tr>
+  <td>XAR</td>
+  <td>LAGGING</td>
+  <td>9.9</td>
+  <td>ACCELERATING</td>
+  <td>↗</td>
+  <td>CONFIRMED</td>
+  <td>87.73</td>
+</tr>
+<tr>
+  <td>COMT</td>
+  <td>LEADING</td>
+  <td>8.8</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>CONFIRMED</td>
+  <td>112.27</td>
+</tr>
+<tr>
+  <td>XOP</td>
+  <td>LAGGING</td>
+  <td>8.8</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>95.55</td>
+</tr>
+<tr>
+  <td>IEO</td>
+  <td>LAGGING</td>
+  <td>8.7</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>95.82</td>
+</tr>
+<tr>
+  <td>PLTM</td>
+  <td>LAGGING</td>
+  <td>8.7</td>
+  <td>DECELERATING</td>
+  <td>↙</td>
+  <td>PENDING</td>
+  <td>89.78</td>
+</tr>
+<tr>
+  <td>CORN</td>
+  <td>LAGGING</td>
+  <td>8.6</td>
+  <td>ACCELERATING</td>
+  <td>↙</td>
+  <td>TEMPORARY</td>
+  <td>97.72</td>
+</tr>
+</tbody>
+</table>
+<p>Dead money (velocity &lt; 1.0): <code>VIG</code> 0.21, <code>VBR</code> 0.28, <code>SLX</code> 0.29, <code>DIA</code> 0.30, <code>VTV</code> 0.60, <code>EWJ</code> 0.62, <code>EFA</code> 0.73, <code>VOE</code> 0.76, <code>XRT</code> 0.82, <code>IWD</code> 0.93, <code>VGK</code> 0.95, <code>XLU</code> 0.95</p>
+<blockquote>
+<p>Read: The polarity is a liquidation ledger — eight of the ten fastest movers head ↙ and six of them are energy (FTGC +13.1, USO +12.7, COMT +8.8, XOP +8.8, IEO +8.7, CORN +8.6): capital leaving the old regime at accelerating speed. USO +12.7 ↙ accelerating at mom 127.3 is the loudest print — a streak leader distributing at full velocity. The ↗ inflow side is squeeze traffic — CIBR +11.0 inside <strong>WEAKENING</strong> (mom 93.8) and XAR +9.9 off the <strong>LAGGING</strong> floor: sells, not buys. GDX +12.7 ↘ decelerating extends the crash-cohort exhaustion for a third week. Dead money sits at 12 names — the index/value complex (DIA/VTV/VIG/VOE/XRT/IWD/EFA/EWJ/VGK) frozen while the tape resolves around it.</p>
+</blockquote>
+<h2>7. Structural Laggards</h2>
+<p>Top 10 <strong>LAGGING</strong> by lag-weeks:</p>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Ticker</th>
+  <th>RS-Ratio</th>
+  <th>RS-Mom</th>
+  <th>Vel 1w</th>
+  <th>Lag wks</th>
+  <th>Consist %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>EEM</td>
+  <td>91.49</td>
+  <td>93.94</td>
+  <td>1.9</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>EWY</td>
+  <td>82.88</td>
+  <td>87.34</td>
+  <td>1.8</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>GRID</td>
+  <td>92.26</td>
+  <td>99.31</td>
+  <td>2.6</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>IWM</td>
+  <td>97.22</td>
+  <td>94.27</td>
+  <td>1.0</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>PBW</td>
+  <td>73.82</td>
+  <td>93.31</td>
+  <td>4.4</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>QQQ</td>
+  <td>96.44</td>
+  <td>98.41</td>
+  <td>1.6</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>SMH</td>
+  <td>82.80</td>
+  <td>84.38</td>
+  <td>2.9</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>VBK</td>
+  <td>97.28</td>
+  <td>94.82</td>
+  <td>2.9</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>VOT</td>
+  <td>99.97</td>
+  <td>96.04</td>
+  <td>3.0</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+<tr>
+  <td>XAR</td>
+  <td>92.64</td>
+  <td>87.73</td>
+  <td>9.9</td>
+  <td>12</td>
+  <td>0.0</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Read: 46 <strong>LAGGING</strong> — highest since mid-October — in four buckets: the ten 12-week structurals (cap-weighted growth/semis SMH/QQQ/IWM/VBK/VOT plus XLK/IWF/CLOU/ARKK, EM-Asia EEM/EWY, infra GRID/XAR, clean-energy PBW); the completed metals liquidation — thirteen names now including GLD; energy's discards, which more than doubled to eight (CORN/FCG/FTGC/IEO/NANR/WEAT/XES/XOP); and the EM/financial tail. The live tell is the ↗ cluster: nearly the whole growth structural cohort — QQQ/SMH/XLK/IWF/IWM/VBK/VOT/CLOU — flipped up-right in one week, an unconfirmed counter-trend bid in the market's biggest funding pool; if it holds into <strong>IMPROVING</strong> next week, that's the successor-regime candidate.</p>
+</blockquote>
+<h2>8. Actionable Portfolio Tilts</h2>
+<table class="sortable">
+<thead>
+<tr>
+  <th>Tilt</th>
+  <th>Detail</th>
+  <th>Count</th>
+  <th>Tickers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="x-lead">
+  <td><strong>Overweight</strong></td>
+  <td>—</td>
+  <td>6</td>
+  <td><code>HERO</code>, <code>IHI</code>, <code>QCLN</code>, <code>TAN</code>, <code>XLB</code>, <code>XLC</code></td>
+</tr>
+<tr>
+  <td><strong>Hold-but-trim</strong></td>
+  <td>decelerating leaders</td>
+  <td>0</td>
+  <td></td>
+</tr>
+<tr>
+  <td><strong>Reduce</strong></td>
+  <td>weakening</td>
+  <td>14</td>
+  <td><code>CANE</code>, <code>CIBR</code>, <code>DIA</code>, <code>IBB</code>, <code>IWD</code>, <code>IYT</code>, <code>JETS</code>, <code>VBR</code>, <code>XBI</code>, <code>XLF</code>, <code>XLI</code>, <code>XPH</code>, <code>XSW</code>, <code>XTN</code></td>
+</tr>
+<tr class="x-lag">
+  <td><strong>Avoid</strong></td>
+  <td>structural laggards</td>
+  <td>16</td>
+  <td><code>AWAY</code>, <code>EEM</code>, <code>EWY</code>, <code>GRID</code>, <code>IAI</code>, <code>IWM</code>, <code>KRE</code>, <code>PBW</code>, <code>QQQ</code>, <code>REMX</code>, <code>SLX</code>, <code>SMH</code>, <code>VBK</code>, <code>VOT</code>, <code>XAR</code>, <code>XLK</code></td>
+</tr>
+<tr>
+  <td><strong>Watch</strong></td>
+  <td>improving, RS-mom ≥ 110 but RS-ratio &lt; 100</td>
+  <td>1</td>
+  <td><code>ICLN</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Net call:</strong> The energy regime break went top-down this week — exit the remaining streak names (XLE/VDE/COMT/SOYB) rather than trail them, and treat USO's +12.7 ↙ at mom 127.3 as a distribution print, not a hold. Core stays defensive — TLT/XLU/XLP/HYG/JNK/SGOV plus IYR/SCHH/XLY/IFRA — but the bloc's ↗→↙ flip and IWD's failed re-cross mean hold-don't-add; the clean-energy trio (TAN/QCLN, ICLN on watch) earns a starter sleeve as the only accelerating ↗ cluster. Trigger: TLT or XLU losing <strong>LEADING</strong> → rotate to SGOV/cash; a confirmed <strong>LAGGING-&gt;IMPROVING</strong> crossing in the ↗ growth cohort (QQQ/SMH/XLK/IWM) next week names the first real successor regime.</p>
+<h2>9. Data Caveats</h2>
+<ul>
+<li><code>consistency_score</code> = lead_weeks_3m / lookback (12) — share of the window spent in <strong>LEADING</strong>. lead+lag &lt; lookback is normal (<strong>IMPROVING</strong>/<strong>WEAKENING</strong> weeks are uncounted); it is NOT insufficient history.</li>
+<li>Minimal extreme-quadrant history (lead+lag ≤ 2 — score can't distinguish &quot;new to universe&quot; from &quot;always middling&quot;): <code>CIBR</code> (0/0), <code>DBB</code> (0/2), <code>EWA</code> (0/1), <code>FXI</code> (2/0), <code>GLD</code> (0/1), <code>SLV</code> (0/2)</li>
+<li><code>angle_deg</code> convention is not defined in the prompt; do not infer rotation direction from it alone — use quadrant + <code>heading</code> (or, on legacy payloads without a prior file, quadrant + velocity_direction).</li>
+<li><code>crossing_status</code> = geometric deadband on the actually-crossed axis (ratio for L&lt;-&gt;I &amp; W&lt;-&gt;L; momentum for L&lt;-&gt;W &amp; I&lt;-&gt;L; diagonals both) — <strong>PROVISIONAL_CROSSING</strong> within 1.0 pt of 100, <strong>CONFIRMED</strong> beyond; whipsaw-verdict needs a second week. <code>quadrant_persistence</code> = consecutive weeks occupying the current quadrant (<strong>TEMPORARY</strong>/<strong>PENDING</strong>/<strong>CONFIRMED</strong>) — occupancy duration only, NOT crossing validity; <code>heading</code> <strong>FLAT</strong> reserved for |Δ|&lt;0.05 on both axes (0 occurrences this week).</li>
+<li>Tilt buckets are rule-generated; review before acting.</li>
+</ul>
+
+<script>
+document.querySelectorAll('table.sortable th').forEach(function(th){
+  th.addEventListener('click', function(){
+    var table=th.closest('table'), idx=[...th.parentNode.children].indexOf(th);
+    var asc=!th.classList.contains('sorted-asc');
+    table.querySelectorAll('th').forEach(function(h){h.classList.remove('sorted-asc','sorted-desc');});
+    th.classList.add(asc?'sorted-asc':'sorted-desc');
+    var rows=[...table.tBodies[0].rows];
+    rows.sort(function(a,b){
+      var x=a.cells[idx].textContent.trim(), y=b.cells[idx].textContent.trim();
+      var nx=parseFloat(x), ny=parseFloat(y);
+      var cmp=(!isNaN(nx)&&!isNaN(ny))?nx-ny:x.localeCompare(y);
+      return asc?cmp:-cmp;
+    });
+    rows.forEach(function(r){table.tBodies[0].appendChild(r);});
+  });
+});
+</script>
+</body></html>
