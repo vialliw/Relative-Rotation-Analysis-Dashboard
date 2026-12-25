@@ -1,6 +1,6 @@
 # RRA Report Index — ETF Dashboard vs SPY
 
-32 weekly reports, 2026-05-15 → 2026-12-18 (12-week lookback each). Regenerated on every pipeline run — do not edit by hand.
+33 weekly reports, 2026-05-15 → 2026-12-25 (12-week lookback each). Regenerated on every pipeline run — do not edit by hand.
 
 Portfolio tracker: [portfolio.html](https://vialliw.github.io/Relative-Rotation-Analysis-Dashboard/report/portfolio.html) — weekly-rebalanced 130/30 RRG rules book, net of IBKR costs.
 
@@ -38,3 +38,4 @@ Portfolio tracker: [portfolio.html](https://vialliw.github.io/Relative-Rotation-
 | 2026-12-04 | [Relative_Rotation_Dashboard_ETFs_2026-12-04_analysis_report.md](https://vialliw.github.io/Relative-Rotation-Analysis-Dashboard/report/Relative_Rotation_Dashboard_ETFs_2026-12-04_analysis_report.html) | 35 | 14 | 10 | 40 |
 | 2026-12-11 | [Relative_Rotation_Dashboard_ETFs_2026-12-11_analysis_report.md](https://vialliw.github.io/Relative-Rotation-Analysis-Dashboard/report/Relative_Rotation_Dashboard_ETFs_2026-12-11_analysis_report.html) | 30 | 9 | 14 | 46 |
 | 2026-12-18 | [Relative_Rotation_Dashboard_ETFs_2026-12-18_analysis_report.md](https://vialliw.github.io/Relative-Rotation-Analysis-Dashboard/report/Relative_Rotation_Dashboard_ETFs_2026-12-18_analysis_report.html) | 32 | 9 | 11 | 47 |
+| 2026-12-25 | [Relative_Rotation_Dashboard_ETFs_2026-12-25_analysis_report.md](https://vialliw.github.io/Relative-Rotation-Analysis-Dashboard/report/Relative_Rotation_Dashboard_ETFs_2026-12-25_analysis_report.html) | 34 | 7 | 8 | 50 |
